@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Site editor</title>
+<link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+<form id="login" class="card" hidden>
+  <h1>Site editor</h1>
+  <label>Password<input id="password" type="password" autocomplete="current-password" required></label>
+  <button class="primary">Log in</button>
+  <p id="loginmsg" role="alert"></p>
+</form>
+<div id="app" hidden>
+  <header><h1>Site editor</h1><div><button id="undo">Undo last save</button><button id="logout">Log out</button></div></header>
+  <main id="form"></main>
+  <footer>
+    <p id="status" role="status"></p>
+    <div><button id="save" class="primary">Save</button><button id="preview">Preview</button><button id="cancel">Cancel</button><button id="reset" class="danger">Reset</button></div>
+  </footer>
+</div>
+<div id="previewbox" hidden><button id="closepreview" class="primary">Close preview</button><iframe title="Preview" id="frame"></iframe></div>
+<div id="cropbox" hidden>
+  <div class="card">
+    <canvas id="crop"></canvas>
+    <div id="ratios"></div>
+    <label>Zoom<input id="zoom" type="range" min="1" max="4" step="0.01" value="1"></label>
+    <p>Drag the picture to move it.</p>
+    <div class="row"><button id="useimg" class="primary">Use image</button><button id="nocrop">Cancel</button></div>
+  </div>
+</div>
+<script src="/admin/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,347 @@
+{
+  "siteTitle": "Sibi Joshva",
+  "brand": "Sibi Joshva",
+  "background": "",
+  "nav": [
+    {
+      "label": "Edits",
+      "url": "#edits"
+    },
+    {
+      "label": "Work",
+      "url": "#work"
+    },
+    {
+      "label": "Resume",
+      "url": "#resume"
+    },
+    {
+      "label": "Contact",
+      "url": "#contact"
+    }
+  ],
+  "sound": {
+    "on": "Sound on",
+    "off": "Sound off"
+  },
+  "hero": {
+    "photo": "",
+    "title": "Sibi Joshva S.",
+    "text": "BCA graduate, content creator and digital product seller, with a UI/UX design internship behind me.",
+    "hint": "Scroll to go deeper. Move your pointer to stir the light.",
+    "buttons": [
+      {
+        "label": "▶ Watch my edits",
+        "url": "#edits"
+      },
+      {
+        "label": "Instagram",
+        "url": "https://www.instagram.com/sasukee_lx2"
+      }
+    ]
+  },
+  "edits": {
+    "title": "▶ Watch my edits",
+    "badge": {
+      "label": "Follow @sasukee_lx2",
+      "url": "https://www.instagram.com/sasukee_lx2"
+    },
+    "follow": {
+      "label": "Follow me on Instagram ↗",
+      "url": "https://www.instagram.com/sasukee_lx2"
+    },
+    "previous": "◀ Previous",
+    "next": "Next ▶",
+    "fullScreen": "Full screen",
+    "tapSound": "🔇 Tap for sound",
+    "soundOn": "🔊 Sound on",
+    "videos": [
+      {
+        "title": "Edit 1",
+        "src": "/videos/v01.mp4",
+        "poster": "/posters/v01.jpg"
+      },
+      {
+        "title": "Edit 2",
+        "src": "/videos/v02.mp4",
+        "poster": "/posters/v02.jpg"
+      },
+      {
+        "title": "Edit 3",
+        "src": "/videos/v03.mp4",
+        "poster": "/posters/v03.jpg"
+      },
+      {
+        "title": "Edit 4",
+        "src": "/videos/v04.mp4",
+        "poster": "/posters/v04.jpg"
+      },
+      {
+        "title": "Edit 5",
+        "src": "/videos/v05.mp4",
+        "poster": "/posters/v05.jpg"
+      },
+      {
+        "title": "Edit 6",
+        "src": "/videos/v06.mp4",
+        "poster": "/posters/v06.jpg"
+      },
+      {
+        "title": "Edit 7",
+        "src": "/videos/v07.mp4",
+        "poster": "/posters/v07.jpg"
+      },
+      {
+        "title": "Edit 8",
+        "src": "/videos/v08.mp4",
+        "poster": "/posters/v08.jpg"
+      },
+      {
+        "title": "Edit 9",
+        "src": "/videos/v09.mp4",
+        "poster": "/posters/v09.jpg"
+      },
+      {
+        "title": "Edit 10",
+        "src": "/videos/v10.mp4",
+        "poster": "/posters/v10.jpg"
+      },
+      {
+        "title": "Edit 11",
+        "src": "/videos/v11.mp4",
+        "poster": "/posters/v11.jpg"
+      },
+      {
+        "title": "Edit 12",
+        "src": "/videos/v12.mp4",
+        "poster": "/posters/v12.jpg"
+      },
+      {
+        "title": "Edit 13",
+        "src": "/videos/v13.mp4",
+        "poster": "/posters/v13.jpg"
+      },
+      {
+        "title": "Edit 14",
+        "src": "/videos/v14.mp4",
+        "poster": "/posters/v14.jpg"
+      },
+      {
+        "title": "Edit 15",
+        "src": "/videos/v15.mp4",
+        "poster": "/posters/v15.jpg"
+      },
+      {
+        "title": "Edit 16",
+        "src": "/videos/v16.mp4",
+        "poster": "/posters/v16.jpg"
+      },
+      {
+        "title": "Edit 17",
+        "src": "/videos/v17.mp4",
+        "poster": "/posters/v17.jpg"
+      }
+    ]
+  },
+  "about": {
+    "title": "Creating, posting and selling online",
+    "text": "I'm looking for entry-level creative and digital roles where I can use my editing, communication and creative skills.",
+    "photo": "",
+    "facts": [
+      {
+        "big": "3 years",
+        "small": "Editing and selling online"
+      },
+      {
+        "big": "UI/UX",
+        "small": "Design internship at Optimis V"
+      },
+      {
+        "big": "BCA",
+        "small": "2023 to 2026"
+      }
+    ]
+  },
+  "projects": [
+    {
+      "title": "Video Editing",
+      "kind": "Content creation, 3 years",
+      "text": "Videos edited and posted on social media.",
+      "image": "",
+      "url": "",
+      "linkLabel": ""
+    },
+    {
+      "title": "Digital Products",
+      "kind": "Online sales",
+      "text": "Editing assets and Telegram channels, sold through Instagram and Telegram.",
+      "image": "",
+      "url": "",
+      "linkLabel": ""
+    },
+    {
+      "title": "UI/UX Design",
+      "kind": "Internship, Optimis V",
+      "text": "15 days of practical tasks and project work in UI/UX design.",
+      "image": "",
+      "url": "",
+      "linkLabel": ""
+    }
+  ],
+  "shop": {
+    "ticker": [
+      "Video editing",
+      "Content creation",
+      "UI/UX design",
+      "Editing assets",
+      "Telegram channels"
+    ],
+    "title": "Get my editing stuff",
+    "text": "Message me on Telegram or Instagram, tell me what you need, and I'll share the details.",
+    "offers": [
+      {
+        "title": "Video editing",
+        "text": "Need a video edited? Editing is available.",
+        "label": "Message me on Instagram",
+        "url": "https://www.instagram.com/sasukee_lx2",
+        "image": ""
+      },
+      {
+        "title": "Editing assets",
+        "text": "Digital editing stuff for your own videos.",
+        "label": "Ask on Telegram",
+        "url": "https://t.me/Sasukee46",
+        "image": ""
+      },
+      {
+        "title": "Telegram channels",
+        "text": "Ask which channels are available.",
+        "label": "Ask on Telegram",
+        "url": "https://t.me/Sasukee46",
+        "image": ""
+      },
+      {
+        "title": "Latest drops",
+        "text": "Follow along to see what's new.",
+        "label": "Open Instagram",
+        "url": "https://www.instagram.com/sasukee_lx2",
+        "image": ""
+      }
+    ]
+  },
+  "skills": {
+    "title": "What I work with",
+    "items": [
+      "Video editing",
+      "Digital content creation",
+      "Selling digital products",
+      "UI/UX design",
+      "Social media posting",
+      "Communication",
+      "Teamwork",
+      "Time management",
+      "Quick learning"
+    ]
+  },
+  "resume": {
+    "title": "Resume",
+    "groups": [
+      {
+        "title": "Experience",
+        "items": [
+          {
+            "title": "Content creator and digital product seller (self-employed)",
+            "when": "3 years",
+            "text": "",
+            "bullets": [
+              "Edit videos and post them on social media.",
+              "Sell editing assets and Telegram channels through Instagram and Telegram.",
+              "Communicate with potential customers."
+            ]
+          },
+          {
+            "title": "UI/UX designer intern, Optimis V",
+            "when": "From 1 June 2025, 15 days",
+            "text": "",
+            "bullets": [
+              "Completed practical tasks and project activities.",
+              "Gained exposure to UI/UX design, teamwork and industry practices."
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Education",
+        "items": [
+          {
+            "title": "Bachelor of Computer Applications",
+            "when": "2023 to 2026",
+            "text": "K.S. Rangasamy College of Arts and Science (Autonomous), Tiruchengode",
+            "bullets": []
+          },
+          {
+            "title": "Higher Secondary Certificate, 76%",
+            "when": "2021 to 2022",
+            "text": "SVN Matric Higher Secondary School",
+            "bullets": []
+          },
+          {
+            "title": "Secondary School Leaving Certificate",
+            "when": "2019 to 2020",
+            "text": "SVN Matric Higher Secondary School",
+            "bullets": []
+          }
+        ]
+      },
+      {
+        "title": "Languages",
+        "items": [
+          {
+            "title": "",
+            "when": "",
+            "text": "Tamil and English",
+            "bullets": []
+          }
+        ]
+      }
+    ]
+  },
+  "contact": {
+    "title": "Let's work together",
+    "text": "Hiring for a creative or digital role, or interested in my editing products? Write to me.",
+    "email": "sibijoshva@gmail.com",
+    "copyLabel": "Copy address",
+    "copiedLabel": "Copied",
+    "footer": "",
+    "links": [
+      {
+        "label": "Editing assets (Google Drive)",
+        "url": "https://drive.google.com/drive/folders/1_JOfcK2ygGhNSf1H0IcEFpNvKL-9ordw"
+      },
+      {
+        "label": "YouTube",
+        "url": "https://youtube.com/@sasukelx2"
+      },
+      {
+        "label": "Instagram",
+        "url": "https://www.instagram.com/sasukee_lx2"
+      },
+      {
+        "label": "Instagram (personal)",
+        "url": "https://www.instagram.com/sibi_joshva"
+      },
+      {
+        "label": "Facebook",
+        "url": "https://www.facebook.com/share/1DurutVrWb/"
+      },
+      {
+        "label": "Telegram",
+        "url": "https://t.me/Sasukee46"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/sibijoshva"
+      }
+    ]
+  }
+}
