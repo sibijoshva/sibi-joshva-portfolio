@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cut Master · Sibi Joshva</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#04100f;color:#e9fbf4;font:16px/1.4 system-ui,sans-serif;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+main{height:100%;max-width:640px;margin:0 auto;display:flex;flex-direction:column;padding:12px 16px calc(16px + env(safe-area-inset-bottom));gap:10px}
+header{display:flex;justify-content:space-between;align-items:center}
+a,header button{color:#e9fbf4;text-decoration:none;font:600 14px system-ui;border:1px solid #e9fbf433;background:none;border-radius:99px;padding:8px 14px}
+h1{margin:0;font-size:28px;color:#3fe0c5;text-align:center}
+.stats{display:flex;justify-content:space-around;font-weight:700}
+.stats b{display:block;font-size:24px;color:#ffb454;text-align:center}
+canvas{width:100%;flex:1;min-height:0;border:2px solid #3fe0c5;border-radius:16px;background:#000}
+#msg{margin:0;text-align:center;min-height:44px;color:#9bbdb4}
+#cut{font:800 26px system-ui;min-height:84px;border:0;border-radius:18px;background:#ffb454;color:#04100f;touch-action:none}
+#cut:active{transform:scale(.97)}
+</style>
+</head>
+<body>
+<main>
+  <header><a href="/">← Website</a><button id="mute" aria-pressed="true">Sound on</button></header>
+  <h1>✂ Cut Master</h1>
+  <div class="stats"><div>Score<b id="score">0</b></div><div>Combo<b id="combo">0</b></div><div>Lives<b id="lives">❤❤❤</b></div><div>Best<b id="best">0</b></div></div>
+  <canvas id="c" aria-label="Video timeline with cut markers"></canvas>
+  <p id="msg" role="status">Tap CUT when a marker touches the white line.</p>
+  <button id="cut">START</button>
+  <a href="https://www.instagram.com/sasukee_lx2" target="_blank" rel="noopener" style="text-align:center">Follow @sasukee_lx2 on Instagram</a>
+</main>
+<script>
+const $=id=>document.getElementById(id),c=$('c'),g=c.getContext('2d');
+let W,H,marks=[],bits=[],score=0,combo=0,lives=3,best=0,playing=false,last=0,travel=0,nextAt=0,sound=true,ac;
+try{best=+localStorage.getItem('cutbest')||0}catch{}
+$('best').textContent=best;
+function size(){const d=devicePixelRatio||1;W=c.clientWidth;H=c.clientHeight;c.width=W*d;c.height=H*d;g.setTransform(d,0,0,d,0,0)}
+addEventListener('resize',size);size();
+function beep(f,t=.12,type='sine'){if(!sound||!ac)return;const o=ac.createOscillator(),v=ac.createGain();o.type=type;o.frequency.value=f;
+  v.gain.setValueAtTime(.18,ac.currentTime);v.gain.exponentialRampToValueAtTime(.001,ac.currentTime+t);o.connect(v).connect(ac.destination);o.start();o.stop(ac.currentTime+t)}
+const speed=()=>Math.min(430,170+score*3);
+const headX=()=>W*.28;
+function hud(){$('score').textContent=score;$('combo').textContent=combo;$('lives').textContent='❤'.repeat(lives)||'0'}
+function say(t,col){$('msg').textContent=t;$('msg').style.color=col||'#9bbdb4'}
+function start(){marks=[];bits=[];score=combo=0;lives=3;playing=true;travel=0;nextAt=0;hud();say('Cut on the marker!');$('cut').textContent='✂ CUT'}
+function miss(text){lives--;combo=0;beep(110,.3,'sawtooth');hud();say(text,'#ff5f7e');
+  if(lives<=0){playing=false;$('cut').textContent='PLAY AGAIN';
+    if(score>best){best=score;try{localStorage.setItem('cutbest',best)}catch{}$('best').textContent=best;say('New best: '+score+'! Share your score.','#3fe0c5')}else say('Game over. Score '+score,'#ff5f7e')}}
+function cut(){
+  if(sound&&!ac)try{ac=new(window.AudioContext||window.webkitAudioContext)()}catch{}
+  ac&&ac.resume();
+  if(!playing)return start();
+  const m=marks.find(m=>!m.done&&Math.abs(m.x-headX())<42);
+  if(!m)return miss('Cut too early or late');
+  const off=Math.abs(m.x-headX()),perfect=off<14;m.done=true;combo++;
+  score+=(perfect?3:1)+Math.floor(combo/5);hud();beep(perfect?880:620);
+  say(perfect?'PERFECT CUT!':'Good cut',perfect?'#3fe0c5':'#ffb454');
+  for(let i=0;i<18;i++)bits.push({x:headX(),y:H/2,vx:(Math.random()-.5)*300,vy:(Math.random()-.5)*300,life:.6,c:perfect?'#3fe0c5':'#ffb454'});
+}
+$('cut').addEventListener('pointerdown',e=>{e.preventDefault();cut()});
+$('cut').addEventListener('click',e=>{if(e.detail===0)cut()});
+addEventListener('keydown',e=>{if(e.code==='Space'&&!e.repeat){e.preventDefault();cut()}});
+$('mute').onclick=()=>{sound=!sound;$('mute').textContent=sound?'Sound on':'Sound off';$('mute').setAttribute('aria-pressed',sound)};
+const COL=['#0e6f77','#3b1d52','#7a3d10','#142a6b','#1d4a22'];
+function frame(now){
+  const dt=Math.min(.05,(now-last)/1000||0);last=now;
+  g.clearRect(0,0,W,H);
+  if(playing){
+    travel+=speed()*dt;
+    if(travel>=nextAt){marks.push({x:W+20});nextAt=travel+110+Math.random()*190}
+    for(const m of marks){m.x-=speed()*dt;if(!m.done&&m.x<headX()-42){m.done=true;miss('Missed a cut');if(!playing)break}}
+    marks=marks.filter(m=>m.x>-30);
+  }
+  const top=H*.3,h=H*.4;
+  for(let i=-1;i<W/90+1;i++){const x=i*90-(travel%90),n=Math.floor(travel/90)+i;g.fillStyle=COL[((n%5)+5)%5];g.fillRect(x+2,top,86,h)}
+  for(const m of marks){if(m.done)continue;g.fillStyle='#ffb454';g.fillRect(m.x-3,top-14,6,h+28);g.font='22px system-ui';g.textAlign='center';g.fillText('✂',m.x,top-22)}
+  g.fillStyle='rgba(233,251,244,.15)';g.fillRect(headX()-42,top,84,h);
+  g.fillStyle='#e9fbf4';g.fillRect(headX()-2,H*.12,4,H*.76);
+  for(const b of bits){b.x+=b.vx*dt;b.y+=b.vy*dt;b.life-=dt;g.globalAlpha=Math.max(0,b.life*1.6);g.fillStyle=b.c;g.fillRect(b.x,b.y,5,5)}
+  g.globalAlpha=1;bits=bits.filter(b=>b.life>0);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
